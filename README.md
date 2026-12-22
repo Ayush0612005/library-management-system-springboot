@@ -1,5 +1,7 @@
 # Library Management System (Spring Boot)
 
+[![ci](https://github.com/Ayush0612005/library-management-system-springboot/actions/workflows/ci.yml/badge.svg)](https://github.com/Ayush0612005/library-management-system-springboot/actions/workflows/ci.yml)
+
 A REST API for a small library: books, students, and issuing and returning books. It is the Spring Boot successor to
 my [JDBC version](https://github.com/Ayush0612005/Library-Management-System-Java-JDBC) of the same system.
 
@@ -31,13 +33,13 @@ my [JDBC version](https://github.com/Ayush0612005/Library-Management-System-Java
 | Students | `GET`, `POST /students` · `GET`, `PUT`, `DELETE /students/{id}` |
 | Issues | `POST /issues` · `PUT /issues/{id}/return` |
 
-Log in with the built-in demo account, then send the token as `Authorization: Bearer <token>`:
+Log in with the admin account you set below, then send the token as `Authorization: Bearer <token>`:
 
 ```json
-{ "username": "admin", "password": "admin123" }
+{ "username": "admin", "password": "<ADMIN_PASSWORD>" }
 ```
 
-This is a learning project with one fixed demo account. It has no user registration, so do not deploy it as it is.
+This is a learning project with a single admin account and no user registration.
 
 <details>
 <summary><b>Screenshots</b></summary>
@@ -65,9 +67,18 @@ Set these environment variables:
 | --- | --- |
 | `DB_USERNAME`, `DB_PASSWORD` | your MySQL login (the user defaults to `root`) |
 | `JWT_SECRET` | a signing key of at least 32 characters |
+| `ADMIN_USERNAME`, `ADMIN_PASSWORD` | the login for the API (the user defaults to `admin`) |
 
 ```bash
 ./mvnw spring-boot:run          # Windows: .\mvnw.cmd spring-boot:run
 ```
 
 Swagger UI is then at <http://localhost:8080/swagger-ui/index.html>.
+
+## Tests
+
+```bash
+./mvnw test
+```
+
+The tests log in and call a protected endpoint on real MySQL, which must be running. CI runs them on every push.

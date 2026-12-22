@@ -92,6 +92,16 @@ MySQL Database:
 CREATE DATABASE library_management;
 ```
 
+## 🔐 Configuration
+
+Set these environment variables. No credentials are stored in the repository.
+
+| Variable | Value |
+| --- | --- |
+| `DB_USERNAME` | MySQL user (default `root`) |
+| `DB_PASSWORD` | MySQL password |
+| `JWT_SECRET` | Signing key of at least 32 characters |
+
 ## ▶️ Run Project
 
 ```bash

@@ -1,113 +1,73 @@
-# 📚 Library Management System (Spring Boot)
+# Library Management System (Spring Boot)
 
-A backend Library Management System built using Spring Boot, Spring Data JPA, MySQL, Spring Security, JWT Authentication, and Swagger.
+A REST API for a small library: books, students, and issuing and returning books. It is the Spring Boot successor to
+my [JDBC version](https://github.com/Ayush0612005/Library-Management-System-Java-JDBC) of the same system.
 
-## 🚀 Features
+![Swagger UI listing the API's endpoints](docs/images/swagger-home.png)
 
-- Book Management (CRUD)
-- Student Management (CRUD)
-- Issue and Return Books
-- Book Availability Tracking
-- Input Validation
-- Global Exception Handling
-- Swagger API Documentation
-- JWT Authentication
-- Protected APIs using Spring Security
-- MySQL Database Integration
+## What it does
 
-## 🛠 Tech Stack
+- **Books and students:** create, list, update and delete, with input validation.
+- **Issue and return:** issuing marks a book as unavailable, and returning it makes it available again. A book that is
+  already issued cannot be issued twice.
+- **Clear errors:** a global exception handler covers missing books, students and issue records.
+- **Protected endpoints:** everything except login and the API docs needs a JWT.
 
-- Java 21
-- Spring Boot
-- Spring Data JPA
-- MySQL
-- Spring Security
-- JWT Authentication
-- Swagger / OpenAPI
-- Maven
+## Stack
 
-## 📂 Project Structure
+| Part | Built with |
+| --- | --- |
+| Language and framework | Java 21, Spring Boot 3.5 |
+| Security | Spring Security, JWT (JJWT) |
+| Data | MySQL, Spring Data JPA, Hibernate |
+| API docs | springdoc-openapi (Swagger UI) |
 
-controller/
-service/
-repository/
-model/
-dto/
-exception/
-security/
-config/
+## API
 
-## 📸 Screenshots
+| Area | Endpoints |
+| --- | --- |
+| Authentication | `POST /auth/login` |
+| Books | `GET`, `POST /books` · `GET`, `PUT`, `DELETE /books/{id}` |
+| Students | `GET`, `POST /students` · `GET`, `PUT`, `DELETE /students/{id}` |
+| Issues | `POST /issues` · `PUT /issues/{id}/return` |
 
-### Swagger Documentation
-
-![Swagger UI](docs/images/swagger-home.png)
-
-### JWT Authentication
-
-![JWT Login](docs/images/jwt-login.png)
-
-### Protected API Access
-
-![Protected API](docs/images/protected-api.png)
-
-### MySQL Database Tables
-
-![MySQL Tables](docs/images/mysql-tables.png)
-
-## 🔑 Authentication
-
-Login Endpoint:
-
-POST /auth/login
-
-Request:
+Log in with the built-in demo account, then send the token as `Authorization: Bearer <token>`:
 
 ```json
-{
-  "username": "admin",
-  "password": "admin123"
-}
+{ "username": "admin", "password": "admin123" }
 ```
 
-Response:
+This is a learning project with one fixed demo account. It has no user registration, so do not deploy it as it is.
 
-```json
-{
-  "token": "your-jwt-token"
-}
+<details>
+<summary><b>Screenshots</b></summary>
+<br>
+
+| Login | Protected endpoint | Database tables |
+| --- | --- | --- |
+| ![Login request returning a JWT](docs/images/jwt-login.png) | ![Protected endpoint called with a token](docs/images/protected-api.png) | ![MySQL tables](docs/images/mysql-tables.png) |
+
+</details>
+
+## Run it locally
+
+You need JDK 21 and MySQL.
+
+```bash
+git clone https://github.com/Ayush0612005/library-management-system-springboot.git
+cd library-management-system-springboot
+mysql -u root -p -e "CREATE DATABASE library_management"
 ```
 
-## 📖 API Documentation
-
-Swagger UI:
-
-http://localhost:8080/swagger-ui/index.html
-
-## ⚙️ Database
-
-MySQL Database:
-
-```sql
-CREATE DATABASE library_management;
-```
-
-## 🔐 Configuration
-
-Set these environment variables. No credentials are stored in the repository.
+Set these environment variables:
 
 | Variable | Value |
 | --- | --- |
-| `DB_USERNAME` | MySQL user (default `root`) |
-| `DB_PASSWORD` | MySQL password |
-| `JWT_SECRET` | Signing key of at least 32 characters |
-
-## ▶️ Run Project
+| `DB_USERNAME`, `DB_PASSWORD` | your MySQL login (the user defaults to `root`) |
+| `JWT_SECRET` | a signing key of at least 32 characters |
 
 ```bash
-mvn spring-boot:run
+./mvnw spring-boot:run          # Windows: .\mvnw.cmd spring-boot:run
 ```
 
-## 👨‍💻 Author
-
-Ayush Kulshreshtha
+Swagger UI is then at <http://localhost:8080/swagger-ui/index.html>.
